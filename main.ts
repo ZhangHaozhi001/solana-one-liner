@@ -55,7 +55,7 @@ function main(): void {
   const outPath = join(outDir, "entry.txt");
   writeFileSync(outPath, ENTRY, "utf8");
   // Read the file back and compare byte for byte: what the judge reads
-  // must be exactly the one-liner, with no trailing newline sneaking in.
+  // must be exactly the one-liner (138 chars, no trailing newline).
   const written = readFileSync(outPath, "utf8");
   if (written !== ENTRY) {
     throw new Error("entry.txt on disk does not match the one-liner");
