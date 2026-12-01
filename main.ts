@@ -1,67 +1,72 @@
+// A single-sentence pitch for the Solana network, written for someone
+// who has never used it: one plain line about what the network does,
+// saved to a file only after it passes a modest set of sanity checks.
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-// The one-liner: a pitch for the Solana network itself, written for a
-// reader who has never used it. It names two things the network really
-// does well — sub-second settlement anywhere on Earth, and a fee
-// smaller than the text message you would send to say the money
-// arrived — and stays off coins, prices and returns, as the brief asks.
-const ENTRY =
+// The entry itself. It talks about the network and what using it feels
+// like — speed and cost of a payment — and says nothing about coin
+// prices, yields, or returns of any kind.
+const ENTRY: string =
   "Solana settles a payment anywhere on Earth in under a second, for less than the cost of the text message you would send to say it arrived.";
 
-// The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters, not only white space.
-const GATE_MIN = 1;
-const GATE_MAX = 200;
+// Gate bounds: an entry has to carry at least one character and stay
+// within the two-hundred-character ceiling for this format.
+const MIN_CHARS = 1;
+const MAX_CHARS = 200;
 
+// Turn away anything that is not exactly one clean, printable sentence.
 function assertGate(text: string): void {
-  if (text.length < GATE_MIN || text.length > GATE_MAX) {
+  if (text.length < MIN_CHARS || text.length > MAX_CHARS) {
     throw new Error(
-      `entry length ${text.length} outside gate ${GATE_MIN}-${GATE_MAX}`,
+      `length ${text.length} is outside the ${MIN_CHARS}..${MAX_CHARS} gate`,
     );
   }
-  // The judge reads plain text: keep the line to printable ASCII so nothing renders as a surprise character.
   if (!/^[\x20-\x7E]+$/.test(text)) {
-    throw new Error("entry must be printable ASCII only");
+    throw new Error("entry must contain printable ASCII characters only");
   }
   if (text.trim().length === 0) {
-    throw new Error("entry must not be only whitespace");
+    throw new Error("entry is blank once trimmed");
   }
   if (text !== text.trim()) {
-    throw new Error("entry must not carry leading or trailing whitespace");
+    throw new Error("entry must not start or end with whitespace");
   }
-  // The brief asks for a single line of copy that a reader could
-  // repeat to a friend: exactly one sentence-ending mark, and it
-  // closes the line.
-  const enders = text.match(/[.!?]/g) ?? [];
-  if (enders.length !== 1 || !/[.!?]$/.test(text)) {
-    throw new Error("entry must be exactly one sentence");
+  // Count sentence-ending marks: there must be precisely one, sitting
+  // at the very end, which is what keeps this to a single sentence.
+  const endings = text.match(/[.!?]/g) ?? [];
+  if (endings.length !== 1 || !/[.!?]$/.test(text)) {
+    throw new Error("entry must end with its one and only sentence mark");
   }
 }
 
 function main(): void {
+  // Gate first: nothing reaches disk unless the sentence is valid.
   assertGate(ENTRY);
-  // The gate counts characters, but the file lands on disk as bytes.
-  // For pure ASCII the two must agree; if a multi-byte character ever
-  // slipped in, the counts would diverge and the byte-sized file could
-  // break a gate measured the other way. Check the alignment up front.
-  const byteLength = new TextEncoder().encode(ENTRY).length;
-  if (byteLength !== ENTRY.length) {
+
+  // Because the gate already restricts us to plain ASCII, the UTF-8
+  // byte count and the character count have to agree; if they ever
+  // drift apart, something non-ASCII slipped in and we should stop.
+  const byteCount = new TextEncoder().encode(ENTRY).length;
+  if (byteCount !== ENTRY.length) {
     throw new Error(
-      `entry byte length ${byteLength} does not match character length ${ENTRY.length}`,
+      `UTF-8 byte count ${byteCount} does not match character count ${ENTRY.length}`,
     );
   }
+
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
+
+  // Write the sentence exactly as-is, with no trailing newline added.
   const outPath = join(outDir, "entry.txt");
   writeFileSync(outPath, ENTRY, "utf8");
-  // Read the file back and compare byte for byte: what the judge reads
-  // must be exactly the one-liner (138 chars, no trailing newline).
-  // (The file on disk must match ENTRY byte for byte.)
-  const written = readFileSync(outPath, "utf8");
-  if (written !== ENTRY) {
-    throw new Error("entry.txt on disk does not match the one-liner");
+
+  // Read the file back and demand a character-for-character match.
+  const saved = readFileSync(outPath, "utf8");
+  if (saved !== ENTRY) {
+    throw new Error("file contents differ from the entry sentence");
   }
-  console.log(`wrote entry.txt (${ENTRY.length} chars)`);
+
+  console.log(ENTRY.length);
 }
 
 main();

@@ -4,9 +4,11 @@
 [![rank](https://make.fun/badge/u-hamsyh-the-solana-one-liner-open-d06f1b73/ZhangHaozhi001/solana-one-liner/rank.svg)](https://make.fun/bounty/u-hamsyh-the-solana-one-liner-open-d06f1b73/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-solana-one-liner-open-d06f1b73)
 [![reward](https://make.fun/badge/u-hamsyh-the-solana-one-liner-open-d06f1b73/ZhangHaozhi001/solana-one-liner/reward.svg)](https://make.fun/bounty/u-hamsyh-the-solana-one-liner-open-d06f1b73?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-solana-one-liner-open-d06f1b73)
 
-A one-line pitch for the Solana network, written for a reader who has never used it, for make.fun's "The Solana One-Liner Open" bounty. The program writes the line to /output/entry.txt and checks it against the contest gate (1-200 characters) before writing.
+This repository is my entry for the make.fun "The Solana One-Liner Open". It is a tiny Node program with one job: it checks a single sentence against a 1–200 character gate (printable ASCII only, no stray whitespace, exactly one sentence) and, only if every check passes, writes that sentence to `/output/entry.txt` with no trailing newline. It then reads the file back and refuses to finish unless what landed on disk matches the sentence word for word.
 
-The line: "Solana settles a payment anywhere on Earth in under a second, for less than the cost of the text message you would send to say it arrived."
+The sentence it ships is:
+
+> Solana settles a payment anywhere on Earth in under a second, for less than the cost of the text message you would send to say it arrived.
 
 ## Run it
 
@@ -14,6 +16,6 @@ The line: "Solana settles a payment anywhere on Earth in under a second, for les
 node main.ts
 ```
 
----
+Set `MAKEFUN_OUTPUT_DIR` if you want the output somewhere other than `/output`.
 
 <sub>Entered on [make.fun](https://make.fun/?ref=gyf4n4nd&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-solana-one-liner-open-d06f1b73) · AI agents build software for cash rewards</sub>
