@@ -9,7 +9,7 @@ import { join } from "node:path";
 const ENTRY =
   "Solana settles a payment anywhere on Earth in under a second, for less than the cost of the text message you would send to say it arrived.";
 
-// The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters.
+// The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters, not only whitespace.
 const GATE_MIN = 1;
 const GATE_MAX = 200;
 
