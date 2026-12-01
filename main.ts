@@ -9,7 +9,7 @@ import { join } from "node:path";
 const ENTRY =
   "Solana settles a payment anywhere on Earth in under a second, for less than the cost of the text message you would send to say it arrived.";
 
-// The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters, not only whitespace.
+// The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters, not only white space.
 const GATE_MIN = 1;
 const GATE_MAX = 200;
 
@@ -56,6 +56,7 @@ function main(): void {
   writeFileSync(outPath, ENTRY, "utf8");
   // Read the file back and compare byte for byte: what the judge reads
   // must be exactly the one-liner (138 chars, no trailing newline).
+  // (The file on disk must match ENTRY byte for byte.)
   const written = readFileSync(outPath, "utf8");
   if (written !== ENTRY) {
     throw new Error("entry.txt on disk does not match the one-liner");
