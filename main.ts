@@ -21,8 +21,8 @@ function main(): void {
   // since /output may not be present on a fresh machine.
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
 
-  // Write the string exactly as-is. writeFileSync does not
-  // append anything, so the file stays at 140 bytes total.
+  // Write the entry verbatim with no trailing newline, so
+  // the file on disk stays at exactly 140 bytes total.
   writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
 
   console.log(`Wrote ${ENTRY.length} characters to ${OUTPUT_PATH}`);
